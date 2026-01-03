@@ -4,11 +4,11 @@
     "slug": "ringtonealarm",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/applogo.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./assets/splashscreen1.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -17,42 +17,71 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ringtonealarm.app"
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+      "bundleIdentifier": "com.ringtonealarm.app",
+      "entitlements": {
+        "aps-environment": "development"
       },
-      "package": "com.ringtonealarm.app",
-      "permissions": [
-        "RECORD_AUDIO",
-        "NOTIFICATIONS",
-        "SCHEDULE_EXACT_ALARM"
-      ]
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio",
+          "remote-notification",
+          "fetch",
+          "processing"
+        ],
+        "NSMicrophoneUsageDescription": "This app needs access to the microphone to record custom alarm sounds.",
+        "NSMotionUsageDescription": "This app needs access to motion data to count steps for alarm dismissal.",
+        "UIApplicationSupportsIndirectInputEvents": true
+      }
     },
     "plugins": [
-      "expo-dev-client",
       [
         "expo-notifications",
         {
-          "icon": "./assets/notification-icon.png",
-          "color": "#ffffff",
-          "sounds": []
+          "color": "#FF0000",
+          "sounds": [
+            "./assets/yourfile.caf"
+          ],
+          "enableBackgroundRemoteNotifications": true,
+          "iosDisplayInForeground": true
         }
       ],
       [
         "expo-task-manager",
         {
-          "backgroundModes": ["audio"]
+          "backgroundModes": [
+            "audio",
+            "fetch",
+            "remote-notification",
+            "processing"
+          ]
         }
       ],
       "expo-router",
-      "expo-audio"
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "This app needs access to the microphone to record custom alarm sounds."
+        }
+      ]
     ],
-    "scheme": "ringtonealarm"
+    "scheme": "ringtonealarm",
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "f351ae2e-d1af-4b5e-9d1a-7d15778426da"
+      }
+    },
+    "android": {
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.ACTIVITY_RECOGNITION"
+      ],
+      "package": "com.ringtonealarm.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/applogo.png",
+        "backgroundColor": "#ffffff"
+      }
+    }
   }
 }

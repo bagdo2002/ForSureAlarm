@@ -31,7 +31,7 @@ The app includes example voice IDs. To use your own:
 npm start
 ```
 
-Then press `i` for iOS simulator or `a` for Android emulator.
+Then press `i` for iOS simulator.
 
 ## Step 5: Add Assets (Optional)
 
